@@ -34,3 +34,12 @@ Author: the-1aw. Status: not started (the maintainer writes the retro; Claude ad
   Claude had written from memory while v7 of both was current. Versions are now looked up
   (`gh api repos/<o>/<r>/releases/latest`, `go list -m -versions`) and listed as "facts checked"
   in the plan. Possible loop 002 item: a check, skill or hook that flags stale pins.
+- 2026-11-28 (build): a long compound shell command (commit + Makefile heredoc with `$$` + a
+  temp-file `rm`) was blocked by Claude Code's rm safety check because the shell parse was
+  ambiguous. None of it ran. Fix: smaller commands, Makefile written with the Write tool, and the
+  failure case tested in a scratchpad copy, so nothing had to be deleted. Lesson: keep shell steps
+  small and avoid `rm` in the repo.
+- 2026-11-28 (build): cold `golangci-lint` build from the tools module took about 22s locally
+  (v2.15.0, go1.27.4). The CI time is to be checked on the first run (C1).
+- 2026-11-28 (build): the D6 deny list was extended with `-f` and post-remote force flags, which
+  is recorded in plan.md as a build departure.
