@@ -56,6 +56,8 @@ If the build departs from this plan, `plan.md` is updated in the same commit.
 - **C1:** building the linter from source is slow. Time the first CI run and note it in the retro; revisit if it
   takes more than about 3 minutes. If v2.15.0 won't build with go1.27, use the newest v2.x that does and record it here.
 - **C2:** the deny patterns are a guardrail only. Branch protection (step 8) is the real gate.
+  Build departure: the deny list also covers `-f` and flags placed after the remote (`git push * --force*`,
+  `git push * -f*`, `git push -f*`), which closes an obvious gap in the D6 list.
 - **C3:** a ruleset is used, configured by the maintainer, not Claude.
 - **C4:** actions are pinned to major tags; carried into the retro.
 - **C5:** the PR needs 0 approvals; the maintainer's merge is the human gate.
