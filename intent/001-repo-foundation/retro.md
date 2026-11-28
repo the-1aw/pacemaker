@@ -43,3 +43,8 @@ Author: the-1aw. Status: not started (the maintainer writes the retro; Claude ad
   (v2.15.0, go1.27.4). The CI time is to be checked on the first run (C1).
 - 2026-11-28 (build): the D6 deny list was extended with `-f` and post-remote force flags, which
   is recorded in plan.md as a build departure.
+- 2026-11-28 (PR #1): the first CI run passed in 69s (job), of which 62s was `make check` on a cold
+  cache, so the linter build from source is within C1's 3-minute threshold. `gh pr checks --watch` failed
+  with a GitHub GraphQL error right after the PR was opened; `gh run watch <id>` worked.
+- 2026-11-28 (PR #1): the first push failed because the SSH key had a passphrase and Claude's shell
+  can't prompt for one. The maintainer removed the passphrase.
