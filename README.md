@@ -28,3 +28,9 @@ Exact precision + single-process concurrent access likely requires serializing c
 - [ ] Crux implementation + measurements
 - [ ] Retrospective
 
+
+## Development
+
+Go 1.27, no dependencies. Run `make check` before opening a PR; CI runs the same command.
+Conventions (branches, commits, PRs, ADRs) are in [CONTRIBUTING.md](CONTRIBUTING.md), and the
+working rules for Claude Code are in [CLAUDE.md](CLAUDE.md).
