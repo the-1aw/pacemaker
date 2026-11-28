@@ -3,6 +3,9 @@ name: ci
 on:
   pull_request:
     branches: [main]
+  # Runs on main mainly so the Go and lint caches are saved there: caches saved by a PR run are
+  # only visible to that PR, but main's are visible to every PR. Also gives each commit on main,
+  # and each tag, its own CI result.
   push:
     branches: [main]
 

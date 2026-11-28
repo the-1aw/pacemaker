@@ -48,3 +48,13 @@ Author: the-1aw. Status: not started (the maintainer writes the retro; Claude ad
   with a GitHub GraphQL error right after the PR was opened; `gh run watch <id>` worked.
 - 2026-11-28 (PR #1): the first push failed because the SSH key had a passphrase and Claude's shell
   can't prompt for one. The maintainer removed the passphrase.
+- 2026-11-28 (D7): when setting up `protect-main`, the maintainer also enabled "Require linear
+  history" and "Require conversation resolution", which D7 didn't list. Neither conflicts with
+  squash-only merges. Conversation resolution makes the maintainer resolve each review thread
+  before merging.
+- 2026-11-28 (PR #1 review): reading inline review comments and replying to them needs `gh api`,
+  which `.claude/settings.json` doesn't allow, so each call prompts. Loop 002 can decide whether
+  to allow read-only `gh api` calls for PR comments.
+- 2026-11-28 (PR #1 review): the maintainer asked why CI runs on push to `main`. The reason (cache
+  scoping) wasn't obvious from the file, so it's now a comment in ci.yml. Lesson: config that
+  isn't self-explanatory gets a comment saying why.
