@@ -98,7 +98,7 @@ A single job named `ci` on `ubuntu-latest`: checkout, then `actions/setup-go` wi
 `make check`.
 - One job keeps the required status check name stable (`ci`) for branch protection.
 - `permissions: contents: read`.
-- Actions are pinned to major tags (`@v5` and so on). SHA pinning and Dependabot are deferred
+- Actions are pinned to major tags (`@v7` and so on). SHA pinning and Dependabot are deferred
   (carried into the retro).
 - A Redis `services:` block can be added later without restructuring.
 

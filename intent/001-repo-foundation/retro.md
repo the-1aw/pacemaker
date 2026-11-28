@@ -30,3 +30,7 @@ Author: the-1aw. Status: not started (the maintainer writes the retro; Claude ad
   the current loop's artifacts, so work can resume without re-deriving context. Today this is
   done by hand through the `sdlc-loop-state` memory; the commands would make it explicit and
   repeatable (project commands or skills under `.claude/`).
+- 2026-11-28: At plan review, the maintainer caught `actions/checkout@v5` and `setup-go@v6`, which
+  Claude had written from memory while v7 of both was current. Versions are now looked up
+  (`gh api repos/<o>/<r>/releases/latest`, `go list -m -versions`) and listed as "facts checked"
+  in the plan. Possible loop 002 item: a check, skill or hook that flags stale pins.
