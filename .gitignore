@@ -1,0 +1,7 @@
+# Personal Claude Code overrides
+.claude/settings.local.json
+
+# Test and coverage output
+*.out
+*.test
+coverage.*
