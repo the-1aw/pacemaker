@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  # Runs on main mainly so the Go and lint caches are saved there: caches saved by a PR run are
+  # only visible to that PR, but main's are visible to every PR. Also gives each commit on main,
+  # and each tag, its own CI result.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The job name is the required status check in the main ruleset; keep it stable.
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          # The root module has no dependencies yet, so there is no root go.sum.
+          # Add it here when the first dependency lands.
+          cache-dependency-path: tools/go.sum
+      - run: make check
